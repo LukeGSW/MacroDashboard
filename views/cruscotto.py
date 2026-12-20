@@ -59,8 +59,9 @@ for row_start in range(0, len(cards), 4):
 # --- Indicatori chiave -----------------------------------------------------------
 ui.section(
     "Indicatori chiave",
-    help="Gli 8 indicatori più seguiti. Lancetta = valore attuale; fasce colorate = soglie "
-         "(dettagli nella ⓘ di ciascun indicatore); linea bianca = riferimento (obiettivo Fed, "
+    help="Gli 8 indicatori più seguiti. Pallino bianco = valore attuale; segmenti colorati = soglie, "
+         "con accesa la zona in cui cade il valore (dettagli passando sopra ogni zona e nella ⓘ "
+         "di ciascun indicatore); trattino bianco = riferimento (obiettivo Fed, "
          "tasso neutrale, tasso naturale di disoccupazione o zero). Sotto il valore: variazione "
          "rispetto al dato precedente.",
 )

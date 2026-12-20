@@ -213,7 +213,8 @@ def gauge_block(key: str, d: dict[str, pd.Series], height: int = 200) -> None:
         st.info("Dato non disponibile", icon=":material/hourglass_empty:")
         return
     fig = charts.gauge(r.value, r.bands, sig.gauge_range, suffix=sig.suffix, decimals=sig.decimals,
-                       target=r.target, reference=r.prev_value, delta_color=sig.delta_color, height=height)
+                       target=r.target, reference=r.prev_value, delta_color=sig.delta_color, height=height,
+                       target_label=sig.target_label)
     charts.show(fig, key=f"gauge_{key}")
     st.markdown(S.status_html(r), unsafe_allow_html=True)
 
