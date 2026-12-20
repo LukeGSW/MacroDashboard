@@ -96,6 +96,34 @@ h1, h2, h3 {{ letter-spacing: -0.01em; }}
 .kq-footer a {{ color: var(--kq-mut) !important; }}
 .kq-source {{ color: var(--kq-mut); font-size: 0.76rem; margin-top: -8px; margin-bottom: 10px; }}
 
+/* Finestre strette (tablet, portatili piccoli, barra laterale aperta): le righe a colonne vanno a
+   capo invece di schiacciarsi. La soglia è sulla larghezza della riga (il 100% dentro clamp), non
+   della finestra, quindi vale con la barra laterale aperta o chiusa: sotto soglia il minimo scatta
+   alla frazione indicata, sopra resta zero e l'impaginazione normale non cambia. Sotto 640px di
+   finestra Streamlit impila già le colonne da solo. */
+@media (min-width: 640.02px) {{
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(5):last-child) > [data-testid="stColumn"] {{
+    min-width: max(clamp(0px, (760px - 100%) * 999, 33.333% - 2rem), clamp(0px, (520px - 100%) * 999, 50% - 2rem),
+                   clamp(0px, (400px - 100%) * 999, 100%)); }}
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(4):last-child) > [data-testid="stColumn"] {{
+    min-width: max(clamp(0px, (700px - 100%) * 999, 50% - 2rem), clamp(0px, (420px - 100%) * 999, 100%)); }}
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3):last-child) > [data-testid="stColumn"] {{
+    min-width: clamp(0px, (500px - 100%) * 999, 100%); }}
+  /* tre colonne con gauge (due gauge stretti + un blocco largo): i gauge restano in coppia, il resto va sotto */
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3):last-child):has([class*="st-key-gauge_"]) > [data-testid="stColumn"] {{
+    min-width: clamp(0px, (700px - 100%) * 999, 100%); }}
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3):last-child):has([class*="st-key-gauge_"]) > [data-testid="stColumn"]:has([class*="st-key-gauge_"]) {{
+    min-width: max(clamp(0px, (700px - 100%) * 999, 50% - 2rem), clamp(0px, (420px - 100%) * 999, 100%)); }}
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(2):last-child) > [data-testid="stColumn"] {{
+    min-width: clamp(0px, (720px - 100%) * 999, 100%); }}
+}}
+/* Tra 864px e 1260px di finestra i margini laterali si riducono gradualmente (da 5rem a 1,5rem) */
+@media (min-width: 864px) {{
+  [data-testid="stMain"] [data-testid="stMainBlockContainer"] {{
+    padding-left: clamp(1.5rem, (100vw - 1100px) * 0.5, 5rem);
+    padding-right: clamp(1.5rem, (100vw - 1100px) * 0.5, 5rem); }}
+}}
+
 @media (max-width: 640px) {{
   .kq-page-title {{ font-size: 1.5rem; }}
   .kq-header {{ padding: 10px 12px; }}
